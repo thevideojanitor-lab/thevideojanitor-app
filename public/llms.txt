@@ -1,8 +1,8 @@
-﻿# TheVideoJanitors
+﻿# TheVideoJanitor
 
 > Clean edits. Fast delivery. No freelancer roulette.
 
-TheVideoJanitors is a subscription-based short-form video editing platform. Clients subscribe to a monthly plan, submit raw footage with a creative brief, and receive polished edits within 48 hours — matched to a vetted editor automatically.
+TheVideoJanitor is a subscription-based short-form video editing platform. Clients subscribe to a monthly plan, submit raw footage with a creative brief, and receive polished edits within 48 hours — matched to a vetted editor automatically.
 
 ## What We Do
 
@@ -74,4 +74,4 @@ React 18, TypeScript, Supabase (Postgres + Auth + Realtime), Stripe Billing, Raz
 ## Contact
 
 Website: https://thevideojanitor.com
-Email: hello@thevideojanitor.com
+Email: fareed.samdanih@thevideojanitor.com

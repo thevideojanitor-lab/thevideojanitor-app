@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TheVideoJanitors — Email Templates Preview</title>
+<style>
+  /* Preview-shell styling only. The email blocks themselves use inline styles + tables. */
+  body { margin:0; background:#0c0c0c; color:#F9FAFB;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .page { max-width:760px; margin:0 auto; padding:40px 16px 80px; }
+  .page-h1 { font-size:28px; font-weight:800; letter-spacing:-0.02em; margin:0 0 6px; }
+  .page-sub { color:#9CA3AF; font-size:14px; margin:0 0 28px; }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 36px; }
+  .toc a { font-size:12px; color:#9CA3AF; text-decoration:none;
+    border:1px solid #2A2A2A; border-radius:999px; padding:6px 12px; }
+  .toc a:hover { color:#FF5F15; border-color:#FF5F15; }
+  .tmpl { margin:0 0 44px; }
+  .meta { border:1px solid #2A2A2A; border-bottom:none; border-radius:12px 12px 0 0;
+    background:#161616; padding:14px 18px; }
+  .meta .tag { display:inline-block; font-size:10px; text-transform:uppercase;
+    letter-spacing:0.08em; color:#FF5F15; background:rgba(255,95,21,0.12);
+    border-radius:6px; padding:3px 8px; margin-bottom:8px; }
+  .meta .subject { font-size:14px; font-weight:600; }
+  .meta .from { font-size:12px; color:#9CA3AF; margin-top:3px; }
+  .frame { border:1px solid #2A2A2A; border-radius:0 0 12px 12px; overflow:hidden;
+    background:#1c1c1c; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1 class="page-h1">TheVideoJanitors — Email Templates</h1>
+  <p class="page-sub">Transactional email previews. Each block is table-based with inline styles, ready to drop into your sender. Brand: dark mode, <span style="color:#FF5F15">#FF5F15</span> accent.</p>
+
+  <nav class="toc">
+    <a href="#welcome">Welcome / Verify</a>
+    <a href="#sub">Subscription Confirmed</a>
+    <a href="#submitted">Request Submitted</a>
+    <a href="#matched">Editor Matched</a>
+    <a href="#delivered">Edit Delivered</a>
+    <a href="#revision">Revision Received</a>
+    <a href="#approved">Edit Approved</a>
+    <a href="#lowcredits">Low Credits</a>
+    <a href="#renewal">Payment Receipt</a>
+    <a href="#pastdue">Payment Failed</a>
+    <a href="#reset">Password Reset</a>
+  </nav>
+
+  <!-- ============================================================= -->
+  <!-- 1. WELCOME / VERIFY                                            -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="welcome">
+    <div class="meta">
+      <span class="tag">Onboarding</span>
+      <div class="subject">Welcome to TheVideoJanitors — confirm your email</div>
+      <div class="from">from TheVideoJanitors &lt;hello@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <!-- EMAIL START -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#121212;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <h1 style="margin:0;font-size:26px;line-height:1.2;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">Clean edits start here.</h1>
+              <p style="margin:16px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">Hey there — welcome aboard. Confirm your email and you're one step away from your first edit. No freelancer roulette, 48-hour delivery, every time.</p>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Confirm your email</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:20px 40px 0;">
+              <p style="margin:0;font-size:12px;line-height:1.6;color:#9CA3AF;">Button not working? Paste this into your browser:<br><span style="color:#FF5F15;word-break:break-all;">https://app.thevideojanitors.com/verify?token=…</span></p>
+            </td></tr>
+            <tr><td style="padding:32px 40px 32px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">You're receiving this because you signed up at thevideojanitors.com.<br>If this wasn't you, ignore this email — no account will be created.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+      <!-- EMAIL END -->
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- 2. SUBSCRIPTION CONFIRMED                                      -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="sub">
+    <div class="meta">
+      <span class="tag">Billing</span>
+      <div class="subject">You're on Deep Clean — 950 credits are live</div>
+      <div class="from">from TheVideoJanitors &lt;billing@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <h1 style="margin:0;font-size:24px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">Subscription active 🎬</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">Your <strong style="color:#F9FAFB;">Deep Clean</strong> plan is live. Credits reset to full every billing cycle — no rollover, so put them to work.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:14px;">
+                <tr><td style="padding:22px 24px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td style="font-size:13px;color:#9CA3AF;">Credits available</td>
+                      <td align="right" style="font-size:28px;font-weight:800;color:#FF5F15;">950</td>
+                    </tr>
+                  </table>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px;border-top:1px solid #2A2A2A;">
+                    <tr><td style="padding-top:14px;font-size:13px;color:#9CA3AF;">Plan</td><td align="right" style="padding-top:14px;font-size:13px;color:#F9FAFB;font-weight:600;">Deep Clean</td></tr>
+                    <tr><td style="padding-top:8px;font-size:13px;color:#9CA3AF;">Billed</td><td align="right" style="padding-top:8px;font-size:13px;color:#F9FAFB;font-weight:600;">$249.00 / month</td></tr>
+                    <tr><td style="padding-top:8px;font-size:13px;color:#9CA3AF;">Renews</td><td align="right" style="padding-top:8px;font-size:13px;color:#F9FAFB;font-weight:600;">Jul 16, 2026</td></tr>
+                  </table>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Submit your first edit</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">Manage billing anytime from your dashboard. Questions? Just reply to this email.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- 3. REQUEST SUBMITTED                                           -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="submitted">
+    <div class="meta">
+      <span class="tag">Request</span>
+      <div class="subject">Got it — your edit is in the queue (70 credits)</div>
+      <div class="from">from TheVideoJanitors &lt;edits@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <h1 style="margin:0;font-size:24px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">Request received</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">We're matching you with the right editor now. You'll get an email the moment they're assigned — then it's a 48-hour clock to delivery.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:14px;">
+                <tr><td style="padding:22px 24px;">
+                  <p style="margin:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#9CA3AF;">Request #TVJ-4821</p>
+                  <p style="margin:0;font-size:16px;font-weight:700;color:#F9FAFB;">"Q3 launch teaser — 3 reels"</p>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;border-top:1px solid #2A2A2A;">
+                    <tr><td style="padding-top:14px;font-size:13px;color:#9CA3AF;">Edit type</td><td align="right" style="padding-top:14px;font-size:13px;color:#F9FAFB;font-weight:600;">Standard</td></tr>
+                    <tr><td style="padding-top:8px;font-size:13px;color:#9CA3AF;">Credits used</td><td align="right" style="padding-top:8px;font-size:13px;color:#FF5F15;font-weight:700;">−70 cr</td></tr>
+                    <tr><td style="padding-top:8px;font-size:13px;color:#9CA3AF;">Credits left</td><td align="right" style="padding-top:8px;font-size:13px;color:#F9FAFB;font-weight:600;">880 cr</td></tr>
+                  </table>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:18px 40px 0;">
+              <p style="margin:0;font-size:12px;line-height:1.6;color:#9CA3AF;">Credits are deducted at submission. Heads up — there's no refund once an edit is in progress.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Track this request</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">Need to add notes? Open the request and message your editor directly.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- 4. EDITOR MATCHED                                              -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="matched">
+    <div class="meta">
+      <span class="tag">Request</span>
+      <div class="subject">Maya is on your edit — delivery by Thu 6:00 PM</div>
+      <div class="from">from TheVideoJanitors &lt;edits@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <h1 style="margin:0;font-size:24px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">You've been matched</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">An editor picked up <strong style="color:#F9FAFB;">"Q3 launch teaser"</strong>. The 48-hour delivery clock has started.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:14px;">
+                <tr><td style="padding:22px 24px;">
+                  <table role="presentation" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td width="48" style="vertical-align:middle;">
+                        <table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="48" height="48" align="center" style="width:48px;height:48px;background:#FF5F15;border-radius:24px;font-size:18px;font-weight:800;color:#121212;">M</td></tr></table>
+                      </td>
+                      <td style="padding-left:14px;vertical-align:middle;">
+                        <p style="margin:0;font-size:16px;font-weight:700;color:#F9FAFB;">Maya R.</p>
+                        <p style="margin:2px 0 0;font-size:12px;color:#9CA3AF;">★ 4.9 · 210 edits · short-form specialist</p>
+                      </td>
+                    </tr>
+                  </table>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:18px;border-top:1px solid #2A2A2A;">
+                    <tr><td style="padding-top:14px;font-size:13px;color:#9CA3AF;">Due</td><td align="right" style="padding-top:14px;font-size:13px;color:#FF5F15;font-weight:700;">Thu, Jun 18 · 6:00 PM</td></tr>
+                  </table>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Message Maya</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">Not the right fit? You can swap editors from the request page — no extra credits.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- 5. EDIT DELIVERED (hero email)                                 -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="delivered">
+    <div class="meta">
+      <span class="tag">Request · Primary</span>
+      <div class="subject">Your edit is ready to review 🎉</div>
+      <div class="from">from TheVideoJanitors &lt;edits@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <h1 style="margin:0;font-size:26px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">Your edit is ready!</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">Maya just delivered <strong style="color:#F9FAFB;">"Q3 launch teaser"</strong>. Give it a watch, leave timestamped notes, or approve it to wrap up.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:14px;overflow:hidden;">
+                <tr><td align="center" style="background:#1A1A1A;padding:40px 24px;border-bottom:1px solid #2A2A2A;">
+                  <table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="56" height="56" align="center" style="width:56px;height:56px;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);border-radius:28px;font-size:22px;color:#60a5fa;">▶</td></tr></table>
+                  <p style="margin:14px 0 0;font-size:12px;color:#9CA3AF;">Version 1 · ready to stream</p>
+                </td></tr>
+                <tr><td style="padding:18px 24px;">
+                  <span style="display:inline-block;font-size:11px;font-weight:600;color:#60a5fa;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);border-radius:6px;padding:4px 10px;">Delivered</span>
+                  <span style="font-size:12px;color:#9CA3AF;padding-left:8px;">3 aspect ratios · 9:16, 1:1, 16:9</span>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:14px 36px;font-size:15px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Review your edit</a>
+              </td></tr></table>
+              <p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:#9CA3AF;">You have up to 3 revision rounds. Heads up — if there's no response within 7 days of delivery, the request auto-closes.</p>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">Loved the work? Approving lets Maya get paid for the job.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- 6. REVISION RECEIVED (to editor)                               -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="revision">
+    <div class="meta">
+      <span class="tag">Editor · accent #3B82F6</span>
+      <div class="subject">Revision requested on TVJ-4821 (round 2 of 3)</div>
+      <div class="from">from TheVideoJanitors &lt;edits@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#3B82F6;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <h1 style="margin:0;font-size:24px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">New revision notes</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">The client left feedback on <strong style="color:#F9FAFB;">"Q3 launch teaser"</strong>. This is <strong style="color:#facc15;">round 2 of 3</strong>.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:14px;">
+                <tr><td style="padding:20px 24px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-left:2px solid #3B82F6;">
+                    <tr><td style="padding-left:14px;">
+                      <p style="margin:0;font-size:12px;color:#3B82F6;font-weight:700;">0:12</p>
+                      <p style="margin:3px 0 0;font-size:14px;line-height:1.55;color:rgba(249,250,251,0.9);">Cut the intro tighter — jump to the product shot by second 2.</p>
+                    </td></tr>
+                  </table>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;border-left:2px solid #3B82F6;">
+                    <tr><td style="padding-left:14px;">
+                      <p style="margin:0;font-size:12px;color:#3B82F6;font-weight:700;">0:24</p>
+                      <p style="margin:3px 0 0;font-size:14px;line-height:1.55;color:rgba(249,250,251,0.9);">Caption font is a touch small for mobile — bump it up.</p>
+                    </td></tr>
+                  </table>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#3B82F6;">
+                <a href="#" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#F9FAFB;text-decoration:none;border-radius:10px;">Open in editor queue</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">Keep turnaround under your average to protect your match score.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- 7. EDIT APPROVED                                               -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="approved">
+    <div class="meta">
+      <span class="tag">Request</span>
+      <div class="subject">Edit approved — nice work is shipping ✅</div>
+      <div class="from">from TheVideoJanitors &lt;edits@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td align="center" style="padding:28px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="56" height="56" align="center" style="width:56px;height:56px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);border-radius:28px;font-size:24px;color:#4ade80;">✓</td></tr></table>
+            </td></tr>
+            <tr><td align="center" style="padding:18px 40px 0;">
+              <h1 style="margin:0;font-size:24px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">Edit approved</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">"Q3 launch teaser" is signed off and downloadable in all formats. Go make some noise.</p>
+            </td></tr>
+            <tr><td align="center" style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:14px 36px;font-size:15px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Download files</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:14px;">
+                <tr><td style="padding:18px 24px;text-align:center;">
+                  <p style="margin:0;font-size:13px;color:#9CA3AF;">Ready for the next one? You have</p>
+                  <p style="margin:6px 0 0;font-size:22px;font-weight:800;color:#FF5F15;">880 credits left</p>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">A quick rating helps us match you with the right editors next time.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- 8. LOW CREDITS                                                 -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="lowcredits">
+    <div class="meta">
+      <span class="tag">Billing</span>
+      <div class="subject">Running low — 40 credits left</div>
+      <div class="from">from TheVideoJanitors &lt;billing@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <h1 style="margin:0;font-size:24px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">You're running low on credits</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">Just <strong style="color:#facc15;">40 credits</strong> left — not enough for a Standard edit (70 cr). Top up so your queue never stalls.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td width="33%" style="padding-right:6px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:12px;"><tr><td style="padding:16px 12px;text-align:center;">
+                      <p style="margin:0;font-size:12px;color:#9CA3AF;">Small</p>
+                      <p style="margin:6px 0 2px;font-size:18px;font-weight:800;color:#FF5F15;">+100</p>
+                      <p style="margin:0;font-size:12px;color:#F9FAFB;">$33</p>
+                    </td></tr></table>
+                  </td>
+                  <td width="34%" style="padding:0 3px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #FF5F15;border-radius:12px;"><tr><td style="padding:16px 12px;text-align:center;">
+                      <p style="margin:0;font-size:12px;color:#FF5F15;">Medium · 10% off</p>
+                      <p style="margin:6px 0 2px;font-size:18px;font-weight:800;color:#FF5F15;">+250</p>
+                      <p style="margin:0;font-size:12px;color:#F9FAFB;">$75</p>
+                    </td></tr></table>
+                  </td>
+                  <td width="33%" style="padding-left:6px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:12px;"><tr><td style="padding:16px 12px;text-align:center;">
+                      <p style="margin:0;font-size:12px;color:#9CA3AF;">Large · 13% off</p>
+                      <p style="margin:6px 0 2px;font-size:18px;font-weight:800;color:#FF5F15;">+500</p>
+                      <p style="margin:0;font-size:12px;color:#F9FAFB;">$140</p>
+                    </td></tr></table>
+                  </td>
+                </tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Buy credits</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">Credit packs are one-time and stack on top of your monthly plan.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- 9. PAYMENT RECEIPT / RENEWAL                                   -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="renewal">
+    <div class="meta">
+      <span class="tag">Billing</span>
+      <div class="subject">Receipt — Deep Clean renewed ($249.00)</div>
+      <div class="from">from TheVideoJanitors &lt;billing@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <h1 style="margin:0;font-size:22px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">Payment received</h1>
+              <p style="margin:12px 0 0;font-size:14px;line-height:1.6;color:rgba(249,250,251,0.82);">Your Deep Clean plan renewed and credits are back to full.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:14px;">
+                <tr><td style="padding:22px 24px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr><td style="font-size:13px;color:#9CA3AF;padding-bottom:12px;">Deep Clean — monthly</td><td align="right" style="font-size:13px;color:#F9FAFB;font-weight:600;padding-bottom:12px;">$249.00</td></tr>
+                    <tr><td colspan="2" style="border-top:1px solid #2A2A2A;"></td></tr>
+                    <tr><td style="font-size:15px;color:#F9FAFB;font-weight:700;padding-top:12px;">Total paid</td><td align="right" style="font-size:15px;color:#FF5F15;font-weight:800;padding-top:12px;">$249.00</td></tr>
+                  </table>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;border-top:1px solid #2A2A2A;">
+                    <tr><td style="padding-top:14px;font-size:12px;color:#9CA3AF;">Invoice</td><td align="right" style="padding-top:14px;font-size:12px;color:#F9FAFB;">TVJ-INV-2026-0612</td></tr>
+                    <tr><td style="padding-top:6px;font-size:12px;color:#9CA3AF;">Method</td><td align="right" style="padding-top:6px;font-size:12px;color:#F9FAFB;">Razorpay · Visa •••• 4242</td></tr>
+                    <tr><td style="padding-top:6px;font-size:12px;color:#9CA3AF;">Date</td><td align="right" style="padding-top:6px;font-size:12px;color:#F9FAFB;">Jun 16, 2026</td></tr>
+                  </table>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;border:1px solid #404040;">
+                <a href="#" style="display:inline-block;padding:13px 28px;font-size:14px;font-weight:600;color:#F9FAFB;text-decoration:none;border-radius:10px;">View invoice</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">TheVideoJanitors · This is an automated receipt for your records.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- 10. PAYMENT FAILED / PAST DUE                                  -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="pastdue">
+    <div class="meta">
+      <span class="tag">Billing · Urgent</span>
+      <div class="subject">Action needed — your payment didn't go through</div>
+      <div class="from">from TheVideoJanitors &lt;billing@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);border-radius:12px;">
+                <tr><td style="padding:14px 18px;">
+                  <p style="margin:0;font-size:13px;color:#f87171;font-weight:600;">⚠ Your subscription is past due</p>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:20px 40px 0;">
+              <h1 style="margin:0;font-size:23px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">We couldn't process your payment</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">Your Deep Clean renewal of <strong style="color:#F9FAFB;">$249.00</strong> didn't go through. Update your payment method to keep your credits and active requests running.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Update payment method</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:20px 40px 0;">
+              <p style="margin:0;font-size:12px;line-height:1.6;color:#9CA3AF;">We'll retry automatically over the next few days. In-progress edits continue, but you won't be able to submit new requests until billing is resolved.</p>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">Already fixed it? You can ignore this email.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- 11. PASSWORD RESET                                             -->
+  <!-- ============================================================= -->
+  <section class="tmpl" id="reset">
+    <div class="meta">
+      <span class="tag">Security</span>
+      <div class="subject">Reset your TheVideoJanitors password</div>
+      <div class="from">from TheVideoJanitors &lt;security@thevideojanitors.com&gt;</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <h1 style="margin:0;font-size:23px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">Reset your password</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">Click below to choose a new password. This link expires in 60 minutes.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Reset password</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <p style="margin:0;font-size:12px;line-height:1.6;color:#9CA3AF;">Didn't request this? Your password is still safe — you can ignore this email. For help, reply and our team will jump in.</p>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">For your security, we never ask for your password by email.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

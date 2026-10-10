@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TheVideoJanitors — Marketing & Cold Email Templates</title>
+<style>
+  body { margin:0; background:#0c0c0c; color:#F9FAFB;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .page { max-width:760px; margin:0 auto; padding:40px 16px 80px; }
+  .page-h1 { font-size:28px; font-weight:800; letter-spacing:-0.02em; margin:0 0 6px; }
+  .page-sub { color:#9CA3AF; font-size:14px; margin:0 0 26px; line-height:1.6; }
+  .section-h { font-size:13px; text-transform:uppercase; letter-spacing:0.1em; color:#FF5F15;
+    margin:38px 0 4px; font-weight:700; }
+  .section-d { color:#9CA3AF; font-size:13px; margin:0 0 20px; line-height:1.6; }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; }
+  .toc a { font-size:12px; color:#9CA3AF; text-decoration:none;
+    border:1px solid #2A2A2A; border-radius:999px; padding:6px 12px; }
+  .toc a:hover { color:#FF5F15; border-color:#FF5F15; }
+  .note { border:1px solid rgba(255,95,21,0.3); background:rgba(255,95,21,0.08);
+    border-radius:12px; padding:14px 18px; font-size:13px; line-height:1.6; color:#e8c9b8; margin:0 0 8px; }
+  .note strong { color:#FF5F15; }
+
+  .tmpl { margin:0 0 36px; }
+  .meta { border:1px solid #2A2A2A; border-bottom:none; border-radius:12px 12px 0 0;
+    background:#161616; padding:13px 18px; }
+  .meta .tag { display:inline-block; font-size:10px; text-transform:uppercase; letter-spacing:0.08em;
+    color:#FF5F15; background:rgba(255,95,21,0.12); border-radius:6px; padding:3px 8px; margin-bottom:8px; }
+  .meta .subject { font-size:14px; font-weight:600; }
+  .meta .preheader { font-size:12px; color:#9CA3AF; margin-top:3px; }
+  .frame { border:1px solid #2A2A2A; border-radius:0 0 12px 12px; overflow:hidden; }
+
+  /* Plain-text cold-email shell — looks like a normal inbox message */
+  .plain { background:#ffffff; color:#202124; padding:24px 26px;
+    font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:1.55; }
+  .plain .hdr { border-bottom:1px solid #ececec; padding-bottom:12px; margin-bottom:16px; }
+  .plain .hdr .name { font-weight:700; color:#202124; font-size:14px; }
+  .plain .hdr .to { color:#5f6368; font-size:12px; margin-top:2px; }
+  .plain p { margin:0 0 13px; }
+  .plain a { color:#1a73e8; text-decoration:none; }
+  .plain .sig { color:#5f6368; font-size:13px; }
+  .plain .var { background:#fff3e6; color:#c2410c; border-radius:3px; padding:0 3px; }
+  .plain .unsub { color:#9aa0a6; font-size:11px; margin-top:18px; border-top:1px solid #ececec; padding-top:12px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1 class="page-h1">TheVideoJanitors — Marketing &amp; Cold Email</h1>
+  <p class="page-sub">Two libraries: a <strong>cold outreach sequence</strong> (plain-text, deliverability-first — paste into Instantly/Smartlead/Apollo) and <strong>branded marketing emails</strong> (for opted-in lists). <span class="var" style="background:#fff3e6;color:#c2410c;padding:0 3px;border-radius:3px;">orange</span> = merge fields.</p>
+
+  <nav class="toc">
+    <a href="#c1">Cold 1 · Opener</a>
+    <a href="#c2">Cold 2 · Bump</a>
+    <a href="#c3">Cold 3 · Proof</a>
+    <a href="#c4">Cold 4 · Breakup</a>
+    <a href="#c-agency">Cold · Agency variant</a>
+    <a href="#m1">Promo · Launch offer</a>
+    <a href="#m2">Re-engagement</a>
+    <a href="#m3">Newsletter</a>
+  </nav>
+
+  <!-- =========================== COLD =========================== -->
+  <p class="section-h">1 · Cold outreach sequence</p>
+  <p class="section-d">4-touch sequence over ~10 days. Keep it plain text, one ask, no images, no tracking pixels on the first touch. Personalize line 1 with something real about them.</p>
+
+  <div class="note">
+    <strong>Before you send cold:</strong> Use a separate sending domain (e.g. <em>try.thevideojanitors.com</em>), warm it up, keep volume low, and honor CAN-SPAM/GDPR — real physical address + working opt-out, only contact businesses with a plausible legitimate interest. Cold email ≠ marketing-to-subscribers; don't mix the two lists.
+  </div>
+
+  <!-- COLD 1 -->
+  <section class="tmpl" id="c1">
+    <div class="meta">
+      <span class="tag">Cold · Touch 1</span>
+      <div class="subject">quick question about <span style="color:#FF5F15;">{{company}}</span>'s reels</div>
+      <div class="preheader">Goal: start a conversation. No pitch, no links, no images.</div>
+    </div>
+    <div class="frame"><div class="plain">
+      <div class="hdr">
+        <div class="name">Sam at TheVideoJanitors</div>
+        <div class="to">to <span class="var">{{first_name}}</span> &lt;<span class="var">{{email}}</span>&gt;</div>
+      </div>
+      <p>Hi <span class="var">{{first_name}}</span>,</p>
+      <p>Saw <span class="var">{{company}}</span> is posting short-form consistently — <span class="var">{{personal_line}}</span>. That kind of cadence is exactly where editing usually becomes the bottleneck.</p>
+      <p>We run a managed editing service for creators and brands: you send raw footage + a quick brief, a vetted editor delivers clean reels within 48 hours. No freelancer roulette, no hiring, flat monthly credits.</p>
+      <p>Worth a quick look for <span class="var">{{company}}</span>? Happy to send one edit on us so you can judge the quality, no strings.</p>
+      <p class="sig">Sam<br>TheVideoJanitors — clean edits, fast delivery</p>
+      <div class="unsub">Not relevant? Reply "no" and I won't follow up. TheVideoJanitors, [address]. <a href="#">Unsubscribe</a></div>
+    </div></div>
+  </section>
+
+  <!-- COLD 2 -->
+  <section class="tmpl" id="c2">
+    <div class="meta">
+      <span class="tag">Cold · Touch 2 · +2 days</span>
+      <div class="subject">re: quick question about <span style="color:#FF5F15;">{{company}}</span>'s reels</div>
+      <div class="preheader">Goal: gentle bump, reply in same thread. Keep it 2 lines.</div>
+    </div>
+    <div class="frame"><div class="plain">
+      <div class="hdr">
+        <div class="name">Sam at TheVideoJanitors</div>
+        <div class="to">to <span class="var">{{first_name}}</span> &lt;<span class="var">{{email}}</span>&gt;</div>
+      </div>
+      <p>Hi <span class="var">{{first_name}}</span> — floating this back up in case it slipped past.</p>
+      <p>Still happy to do one free edit for <span class="var">{{company}}</span> so you can see the turnaround and quality before deciding anything. Want me to send the brief link?</p>
+      <p class="sig">Sam</p>
+      <div class="unsub">Prefer I stop? Just reply "stop". TheVideoJanitors, [address]. <a href="#">Unsubscribe</a></div>
+    </div></div>
+  </section>
+
+  <!-- COLD 3 -->
+  <section class="tmpl" id="c3">
+    <div class="meta">
+      <span class="tag">Cold · Touch 3 · +4 days</span>
+      <div class="subject">how <span style="color:#FF5F15;">{{similar_brand}}</span> ships 12 reels/mo without an editor</div>
+      <div class="preheader">Goal: proof + specificity. One concrete result, one ask.</div>
+    </div>
+    <div class="frame"><div class="plain">
+      <div class="hdr">
+        <div class="name">Sam at TheVideoJanitors</div>
+        <div class="to">to <span class="var">{{first_name}}</span> &lt;<span class="var">{{email}}</span>&gt;</div>
+      </div>
+      <p>Hi <span class="var">{{first_name}}</span>,</p>
+      <p>Quick context on why I keep reaching out: creators like <span class="var">{{similar_brand}}</span> used to lose a full day a week to editing and revisions. Now they drop footage in a folder, and finished reels come back in 48 hours — same editor each time, so the style stays consistent.</p>
+      <p>The model is simple: a monthly credit plan, edits cost credits, you only spend on what you ship. No retainers, no per-project haggling.</p>
+      <p>If editing is the thing slowing <span class="var">{{company}}</span> down, I'd love to prove it on one video. Open to it?</p>
+      <p class="sig">Sam<br>TheVideoJanitors</p>
+      <div class="unsub">Not a fit? A one-word reply and I'm gone. TheVideoJanitors, [address]. <a href="#">Unsubscribe</a></div>
+    </div></div>
+  </section>
+
+  <!-- COLD 4 -->
+  <section class="tmpl" id="c4">
+    <div class="meta">
+      <span class="tag">Cold · Touch 4 · Breakup · +4 days</span>
+      <div class="subject">should I close your file, <span style="color:#FF5F15;">{{first_name}}</span>?</div>
+      <div class="preheader">Goal: permission-to-close — often the highest reply rate.</div>
+    </div>
+    <div class="frame"><div class="plain">
+      <div class="hdr">
+        <div class="name">Sam at TheVideoJanitors</div>
+        <div class="to">to <span class="var">{{first_name}}</span> &lt;<span class="var">{{email}}</span>&gt;</div>
+      </div>
+      <p>Hi <span class="var">{{first_name}}</span>,</p>
+      <p>I haven't heard back, so I'll assume editing isn't a priority for <span class="var">{{company}}</span> right now — totally fair, and I'll stop here.</p>
+      <p>If that ever changes, the free first edit offer stands. You can start one anytime here: <a href="#">thevideojanitors.com/start</a></p>
+      <p>Wishing you a great quarter.</p>
+      <p class="sig">Sam<br>TheVideoJanitors</p>
+      <div class="unsub">TheVideoJanitors, [address]. <a href="#">Unsubscribe</a></div>
+    </div></div>
+  </section>
+
+  <!-- COLD AGENCY VARIANT -->
+  <section class="tmpl" id="c-agency">
+    <div class="meta">
+      <span class="tag">Cold · Agency variant · Touch 1</span>
+      <div class="subject">white-label editing for <span style="color:#FF5F15;">{{company}}</span>'s clients</div>
+      <div class="preheader">Segment swap for agencies — leads with margin + capacity, not hiring.</div>
+    </div>
+    <div class="frame"><div class="plain">
+      <div class="hdr">
+        <div class="name">Sam at TheVideoJanitors</div>
+        <div class="to">to <span class="var">{{first_name}}</span> &lt;<span class="var">{{email}}</span>&gt;</div>
+      </div>
+      <p>Hi <span class="var">{{first_name}}</span>,</p>
+      <p>For agencies like <span class="var">{{company}}</span>, short-form volume usually means either hiring editors you have to keep busy, or juggling freelancers per project. Both eat margin.</p>
+      <p>We act as your editing back-end: vetted editors, 48-hour delivery, consistent quality you can put your own name on. You scale capacity up and down with credits instead of headcount.</p>
+      <p>Open to a 10-minute call to see if the numbers work for your client load?</p>
+      <p class="sig">Sam<br>TheVideoJanitors — managed editing for teams</p>
+      <div class="unsub">Not for you? Reply "no thanks". TheVideoJanitors, [address]. <a href="#">Unsubscribe</a></div>
+    </div></div>
+  </section>
+
+  <!-- =========================== MARKETING =========================== -->
+  <p class="section-h">2 · Branded marketing emails</p>
+  <p class="section-d">For opted-in subscribers and existing users. Full brand treatment, single primary CTA, clear unsubscribe.</p>
+
+  <!-- M1 — LAUNCH / PROMO OFFER -->
+  <section class="tmpl" id="m1">
+    <div class="meta">
+      <span class="tag">Promo</span>
+      <div class="subject">Your first edit is on us 🎬</div>
+      <div class="preheader">Try the whole flow free — raw footage in, clean reel out in 48h.</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:30px 40px 0;">
+              <p style="margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#FF5F15;font-weight:700;">Limited-time offer</p>
+              <h1 style="margin:0;font-size:30px;line-height:1.15;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">Clean edits. Fast delivery.<br>No freelancer roulette.</h1>
+              <p style="margin:16px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">See exactly how it works — your <strong style="color:#F9FAFB;">first edit is free</strong>. Drop in raw footage and a quick brief, and a vetted editor delivers a finished short within 48 hours. No card, no commitment.</p>
+            </td></tr>
+            <tr><td style="padding:26px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:15px 40px;font-size:16px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Claim your free edit</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:32px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td width="33%" style="vertical-align:top;padding-right:10px;">
+                    <p style="margin:0;font-size:26px;font-weight:800;color:#FF5F15;">48h</p>
+                    <p style="margin:4px 0 0;font-size:12px;line-height:1.5;color:#9CA3AF;">Average delivery, start to finish</p>
+                  </td>
+                  <td width="33%" style="vertical-align:top;padding:0 5px;">
+                    <p style="margin:0;font-size:26px;font-weight:800;color:#FF5F15;">3</p>
+                    <p style="margin:4px 0 0;font-size:12px;line-height:1.5;color:#9CA3AF;">Revision rounds included on every edit</p>
+                  </td>
+                  <td width="33%" style="vertical-align:top;padding-left:10px;">
+                    <p style="margin:0;font-size:26px;font-weight:800;color:#FF5F15;">1</p>
+                    <p style="margin:4px 0 0;font-size:12px;line-height:1.5;color:#9CA3AF;">Editor matched to your style, kept consistent</p>
+                  </td>
+                </tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:30px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:14px;">
+                <tr><td style="padding:20px 24px;">
+                  <p style="margin:0;font-size:14px;line-height:1.55;color:rgba(249,250,251,0.9);font-style:italic;">"I stopped chasing freelancers and got 4 days a month back. The reels just show up, on brand, every time."</p>
+                  <p style="margin:10px 0 0;font-size:12px;color:#9CA3AF;">— placeholder testimonial, swap with a real one</p>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">You're getting this because you signed up for updates from TheVideoJanitors.<br>TheVideoJanitors · [physical address] · <a href="#" style="color:#9CA3AF;">Unsubscribe</a> · <a href="#" style="color:#9CA3AF;">Update preferences</a></p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- M2 — RE-ENGAGEMENT / ABANDONED SIGNUP -->
+  <section class="tmpl" id="m2">
+    <div class="meta">
+      <span class="tag">Re-engagement</span>
+      <div class="subject">Still sitting on footage, <span style="color:#FF5F15;">{{first_name}}</span>?</div>
+      <div class="preheader">You created an account but never submitted — here's a nudge.</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 0;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+            </td></tr>
+            <tr><td style="padding:30px 40px 0;">
+              <h1 style="margin:0;font-size:26px;line-height:1.2;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">Your editor's ready when you are.</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">Hey <span style="color:#F9FAFB;">{{first_name}}</span> — you set up an account but haven't sent your first edit yet. The hard part's done. All that's left is dropping in a clip and a quick brief.</p>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:14px;">
+                <tr><td style="padding:20px 24px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr><td style="font-size:14px;color:#F9FAFB;padding-bottom:10px;">① Paste a Drive or Dropbox link</td></tr>
+                    <tr><td style="font-size:14px;color:#F9FAFB;padding-bottom:10px;">② Tell us the vibe in 2 sentences</td></tr>
+                    <tr><td style="font-size:14px;color:#F9FAFB;">③ Get a clean reel back in 48 hours</td></tr>
+                  </table>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;background:#FF5F15;">
+                <a href="#" style="display:inline-block;padding:14px 36px;font-size:15px;font-weight:700;color:#121212;text-decoration:none;border-radius:10px;">Submit your first edit</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">TheVideoJanitors · [physical address] · <a href="#" style="color:#9CA3AF;">Unsubscribe</a></p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- M3 — NEWSLETTER -->
+  <section class="tmpl" id="m3">
+    <div class="meta">
+      <span class="tag">Newsletter</span>
+      <div class="subject">3 short-form hooks that are working right now</div>
+      <div class="preheader">Plus what we shipped this month + a creator we're loving.</div>
+    </div>
+    <div class="frame">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#121212;">
+        <tr><td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr><td style="padding:8px 40px 16px;border-bottom:1px solid #2A2A2A;">
+              <span style="font-size:20px;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">TheVideo<span style="color:#FF5F15;">Janitors</span></span>
+              <span style="float:right;font-size:12px;color:#9CA3AF;padding-top:6px;">The Cutting Room · Issue 06</span>
+            </td></tr>
+            <tr><td style="padding:28px 40px 0;">
+              <p style="margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#FF5F15;font-weight:700;">This issue</p>
+              <h1 style="margin:0;font-size:23px;line-height:1.25;font-weight:800;color:#F9FAFB;letter-spacing:-0.02em;">3 hooks that are stopping the scroll in June</h1>
+              <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(249,250,251,0.82);">We watch a lot of footage. Here are the opening patterns earning the most watch-time across the edits we shipped this month.</p>
+            </td></tr>
+            <tr><td style="padding:22px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #2A2A2A;">
+                <tr><td style="padding:16px 0;border-bottom:1px solid #2A2A2A;">
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#F9FAFB;">1 · The mid-action open</p>
+                  <p style="margin:5px 0 0;font-size:13px;line-height:1.55;color:#9CA3AF;">Start on the result, not the setup. Show the payoff in frame one, explain after.</p>
+                </td></tr>
+                <tr><td style="padding:16px 0;border-bottom:1px solid #2A2A2A;">
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#F9FAFB;">2 · On-screen tension line</p>
+                  <p style="margin:5px 0 0;font-size:13px;line-height:1.55;color:#9CA3AF;">A bold caption that poses a question the viewer needs answered before they scroll.</p>
+                </td></tr>
+                <tr><td style="padding:16px 0;">
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#F9FAFB;">3 · The hard cut at 0:02</p>
+                  <p style="margin:5px 0 0;font-size:13px;line-height:1.55;color:#9CA3AF;">No dead air. First cut lands by second two — our editors do this by default.</p>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:24px 40px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:10px;border:1px solid #404040;">
+                <a href="#" style="display:inline-block;padding:13px 28px;font-size:14px;font-weight:600;color:#F9FAFB;text-decoration:none;border-radius:10px;">Read the full breakdown</a>
+              </td></tr></table>
+            </td></tr>
+            <tr><td style="padding:30px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#404040;border:1px solid #2A2A2A;border-radius:14px;">
+                <tr><td style="padding:20px 24px;">
+                  <p style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#9CA3AF;">Shipped this month</p>
+                  <p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:rgba(249,250,251,0.9);">Faster matching, timestamped revision notes, and 3 new editors on the roster. Got an idea? Just reply — we read everything.</p>
+                </td></tr>
+              </table>
+            </td></tr>
+            <tr><td style="padding:32px 40px;">
+              <hr style="border:none;border-top:1px solid #2A2A2A;margin:0 0 16px;">
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#6B7280;">You're subscribed to The Cutting Room from TheVideoJanitors.<br>TheVideoJanitors · [physical address] · <a href="#" style="color:#9CA3AF;">Unsubscribe</a> · <a href="#" style="color:#9CA3AF;">Update preferences</a></p>
+            </td></tr>
+          </table>
+        </td></tr>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

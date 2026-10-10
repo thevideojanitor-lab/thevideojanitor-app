@@ -40,3 +40,6 @@ supabase/functions/.env
 # Local artifacts
 *.stackdump
 *.zip
+
+# QA test artifacts (transient Playwright screenshots)
+scripts/qa-artifacts/
