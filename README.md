@@ -24,14 +24,15 @@ src/
 supabase/
   migrations/   the database, step by step: tables, access rules, functions
   functions/    server functions: checkout, payment webhook, matching, video upload, payouts
+  tests/        tests for the database and the server functions
 ```
 
 ## Where to look first
 
-1. **Taking credits safely:** `deduct_credits` in [`011_security_hardening_and_realtime.sql`](supabase/migrations/011_security_hardening_and_realtime.sql). Checking and lowering the balance is one SQL statement, so two clicks at the same moment cannot spend the same credits.
-2. **Starting a subscription:** [`create-razorpay-subscription`](supabase/functions/create-razorpay-subscription/index.ts). The browser only names a plan. The price comes from a settings table, and a plan that already exists at Razorpay is used again.
-3. **A sign-up bug and its fix:** [`009_reclaim_orphaned_email_rows.sql`](supabase/migrations/009_reclaim_orphaned_email_rows.sql). Some Google sign-ups got stuck while choosing a role. The comment explains the cause.
-4. **The price calculator:** [`calculator.ts`](src/lib/calculator.ts) and [its tests](src/lib/calculator.test.ts). Small functions without side effects, kept apart from the page that shows them.
+1. **Paying with credits:** [`016_submit_request.sql`](supabase/migrations/016_submit_request.sql). The price, the deduction and the new request are one database transaction. The balance is checked and lowered in one statement, so two clicks at the same moment cannot spend the same credits.
+2. **Payments coming in:** [`razorpay-webhook`](supabase/functions/razorpay-webhook/index.ts). It checks the signature first, cancels the old plan when a client changes plans, and counts each payment once, even when Razorpay sends the message twice.
+3. **Who may do what:** [`015_access_rules_per_role.sql`](supabase/migrations/015_access_rules_per_role.sql). Row level security chooses the rows, and two small triggers protect single columns.
+4. **The tests for all of this:** [`supabase/tests`](supabase/tests). They run the real migrations in an in-memory PostgreSQL and the real server functions with a fake network, so they need no account and no Docker.
 
 ## Run it
 
@@ -52,14 +53,18 @@ npm test
 npm run build
 ```
 
-The tests cover small parts of the web app: the price calculator, status labels, the theme and shared page parts. They are not a full test of the product.
+The tests cover two areas:
+
+- **Money and access** (`supabase/tests`): credits, plan changes, webhooks, who may start a payout, and what each role can read and change.
+- **Small parts of the web app** (`src/**/*.test.*`): the price calculator, status labels, the theme and shared page parts.
+
+There are no tests that click through the pages, and none that talk to the real payment services.
 
 ## Not finished
 
 - The second half of a job (deliver, approve, pay the editor) has screens but does not work from start to finish yet.
 - Connecting a Stripe account for payouts has a screen but no server function.
 - When no editor is free, an admin assigns the request by hand.
-- An empty database cannot be set up from the migrations alone yet, because one function was made in the Supabase dashboard.
 - TypeScript runs without strict mode.
 
 ## How AI tools were used
