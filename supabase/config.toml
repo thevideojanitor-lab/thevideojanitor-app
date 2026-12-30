@@ -429,7 +429,23 @@ verify_jwt = false
 [functions.run-cron-jobs]
 verify_jwt = false
 
-# Checks the signed-in user inside the function. The platform check refused valid
-# logins here, so it stays off on every deploy.
+# These check the signed-in user inside the function. The platform check refused
+# valid logins here, so it stays off on every deploy.
 [functions.match-editor]
+verify_jwt = false
+
+[functions.create-razorpay-order]
+verify_jwt = false
+
+[functions.create-mux-asset]
+verify_jwt = false
+
+[functions.trigger-razorpay-payout]
+verify_jwt = false
+
+[functions.trigger-stripe-payout]
+verify_jwt = false
+
+# Public: the pricing page shows it to everyone.
+[functions.get-pricing]
 verify_jwt = false
