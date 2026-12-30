@@ -1,17 +1,11 @@
-import { getSupabaseAdmin } from "../_shared/supabase-admin.ts"
+import { getSupabaseAdmin, hasServerSecret } from "../_shared/supabase-admin.ts"
 import { sendEmail } from "../_shared/sendgrid.ts"
 import { editReadyEmail } from "../_shared/email-templates.ts"
 
 // Called by Supabase Database Webhook on deliverables UPDATE → status = 'ready'
 Deno.serve(async (req) => {
-  // Verify the request is from Supabase DB webhook
-  const hookSecret = Deno.env.get("SEND_NOTIFICATION_HOOK_SECRET")
-  if (hookSecret) {
-    const authHeader = req.headers.get("authorization") ?? ""
-    const token = authHeader.replace("Bearer ", "")
-    if (token !== hookSecret) {
-      return new Response("Unauthorized", { status: 401 })
-    }
+  if (!hasServerSecret(req, "SEND_NOTIFICATION_HOOK_SECRET")) {
+    return new Response("Unauthorized", { status: 401 })
   }
 
   const payload = await req.json()

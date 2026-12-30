@@ -1,13 +1,11 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
 import { corsHeaders, corsResponse, corsError } from "../_shared/cors.ts"
-
-const supabase = createClient(
-  Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-)
+import { getSupabaseAdmin, hasServerSecret } from "../_shared/supabase-admin.ts"
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
+  if (!hasServerSecret(req, "CRON_SECRET")) return corsError("Unauthorized", 401)
+
+  const supabase = getSupabaseAdmin()
 
   try {
     const now = new Date().toISOString()

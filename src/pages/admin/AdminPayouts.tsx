@@ -7,8 +7,6 @@ import { useAuthStore } from "@/stores/authStore"
 import { useToast } from "@/hooks/use-toast"
 import type { EditorPayout } from "@/lib/supabase"
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string
-
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 interface PayoutRow extends EditorPayout {
@@ -39,6 +37,13 @@ function fmtAmount(amount: number, currency: string) {
 
 async function logAction(adminId: string, type: string, targetId: string, notes?: string) {
   await supabase.from("admin_actions").insert({ admin_id: adminId, action_type: type, target_type: "payout", target_id: targetId, notes: notes ?? null })
+}
+
+// The server function checks the admin role, sends the money and marks the row as paid.
+async function sendPayout(row: PayoutRow): Promise<boolean> {
+  const fn = row.currency === "INR" ? "trigger-razorpay-payout" : "trigger-stripe-payout"
+  const { data, error } = await supabase.functions.invoke(fn, { body: { payoutId: row.id } })
+  return !error && !!data?.success
 }
 
 // ── Main ─────────────────────────────────────────────────────────────────────
@@ -104,17 +109,11 @@ export default function AdminPayouts() {
     if (!user) return
     setPaying(true)
     try {
-      const token = (await supabase.auth.getSession()).data.session?.access_token
-      const fn = row.currency === "INR" ? "trigger-razorpay-payout" : "trigger-stripe-payout"
-      try {
-        await fetch(`${SUPABASE_URL}/functions/v1/${fn}`, {
-          method: "POST",
-          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ payoutId: row.id }),
-        })
-      } catch { /* Edge Function may not be deployed */ }
-
-      await supabase.from("editor_payouts").update({ status: "paid", paid_at: new Date().toISOString() }).eq("id", row.id)
+      if (!(await sendPayout(row))) {
+        toast({ title: "Payout failed", description: "Check the payout in the gateway dashboard before you try again.", variant: "destructive" })
+        loadPayouts()
+        return
+      }
       await logAction(user.id, "payout_sent", row.id, `${fmtAmount(row.amount, row.currency)} to ${row.editor_email}`)
       toast({ title: `Payout sent to ${row.editor_name ?? row.editor_email}` })
       setConfirmRow(null)
@@ -128,22 +127,16 @@ export default function AdminPayouts() {
     if (!user) return
     setBulkWorking(true)
     const toPay = pending.filter((r) => r.currency === currency)
+    let sent = 0
     for (const row of toPay) {
-      try {
-        const token = (await supabase.auth.getSession()).data.session?.access_token
-        const fn = currency === "INR" ? "trigger-razorpay-payout" : "trigger-stripe-payout"
-        try {
-          await fetch(`${SUPABASE_URL}/functions/v1/${fn}`, {
-            method: "POST",
-            headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-            body: JSON.stringify({ payoutId: row.id }),
-          })
-        } catch { /* graceful */ }
-        await supabase.from("editor_payouts").update({ status: "paid", paid_at: new Date().toISOString() }).eq("id", row.id)
-        await logAction(user.id, "payout_sent", row.id, `Bulk ${currency} — ${fmtAmount(row.amount, currency)} to ${row.editor_email}`)
-      } catch { /* continue */ }
+      if (!(await sendPayout(row))) continue
+      sent++
+      await logAction(user.id, "payout_sent", row.id, `Bulk ${currency} — ${fmtAmount(row.amount, currency)} to ${row.editor_email}`)
     }
-    toast({ title: `${toPay.length} payouts sent` })
+    toast({
+      title: `${sent} of ${toPay.length} payouts sent`,
+      variant: sent < toPay.length ? "destructive" : "default",
+    })
     setBulkCurrency(null)
     setBulkWorking(false)
     loadPayouts()

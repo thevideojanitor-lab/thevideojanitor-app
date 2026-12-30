@@ -60,7 +60,7 @@ Deno.serve(async (req) => {
     const planName = PLAN_NAMES[plan]
     if (!planName) return corsError("Invalid plan")
 
-    // Currency is derived server-side from the user's persisted region — never trusted from the client.
+    // Currency is derived server-side from the saved user row, not from this request.
     const { data: dbUser } = await supabase
       .from("users")
       .select("currency")

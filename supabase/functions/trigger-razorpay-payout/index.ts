@@ -1,11 +1,14 @@
 import { corsHeaders, corsResponse, corsError } from "../_shared/cors.ts"
-import { getSupabaseAdmin, getUserFromAuth } from "../_shared/supabase-admin.ts"
+import { getAdminRole, getSupabaseAdmin, getUserFromAuth } from "../_shared/supabase-admin.ts"
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
 
   const user = await getUserFromAuth(req)
   if (!user) return corsError("Unauthorized", 401)
+
+  const adminRole = await getAdminRole(user.id)
+  if (adminRole !== "super_admin" && adminRole !== "finance_admin") return corsError("Forbidden", 403)
 
   const { payoutId } = await req.json()
   if (!payoutId) return corsError("payoutId required")
@@ -23,6 +26,7 @@ Deno.serve(async (req) => {
 
   if (!payout) return corsError("Payout not found", 404)
   if (payout.status !== "pending") return corsError("Payout already processed")
+  if (payout.currency !== "INR") return corsError("This payout is not in INR")
 
   const { data: editorProfile } = await supabase
     .from("editor_profiles")

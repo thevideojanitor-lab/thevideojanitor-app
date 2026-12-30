@@ -1,5 +1,5 @@
 import { corsHeaders, corsResponse, corsError } from "../_shared/cors.ts"
-import { getSupabaseAdmin, getUserFromAuth } from "../_shared/supabase-admin.ts"
+import { getAdminRole, getSupabaseAdmin, getUserFromAuth } from "../_shared/supabase-admin.ts"
 import { sendEmail } from "../_shared/sendgrid.ts"
 import { jobAssignedEmail } from "../_shared/email-templates.ts"
 
@@ -21,7 +21,11 @@ Deno.serve(async (req) => {
     .eq("id", requestId)
     .single()
 
-  if (!request) return corsError("Request not found", 404)
+  // The client who owns the request, or an admin.
+  if (!request || (request.client_id !== user.id && !(await getAdminRole(user.id)))) {
+    return corsError("Request not found", 404)
+  }
+  if (request.status !== "pending_match") return corsError("Request is already matched", 409)
 
   // Load client profile for niche matching
   const { data: clientProfile } = await supabase
@@ -49,7 +53,7 @@ Deno.serve(async (req) => {
   )
 
   if (editors.length === 0) {
-    // No editors available — leave in pending_match for cron retry
+    // No editors available — stays in pending_match, an admin can assign one by hand
     return corsResponse({ matched: false, message: "No editors available" })
   }
 

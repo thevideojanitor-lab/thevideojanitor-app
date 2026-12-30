@@ -1,5 +1,10 @@
 const APP = "https://thevideojanitor.com"
 
+// For text that people typed themselves, such as names.
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+}
+
 // ─── Shell ────────────────────────────────────────────────────────────────────
 function shell(accentHex: string, bodyRows: string): string {
   return `<!DOCTYPE html>
@@ -84,7 +89,7 @@ export function jobAssignedEmail({
     <td class="bg-wrap" bgcolor="#111111" style="padding:36px 32px 0">
       <p style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:0.10em;text-transform:uppercase;color:#FF5F15">New Request</p>
       <h1 class="c-h" style="margin:0 0 12px;font-size:22px;font-weight:700;color:#f9fafb;line-height:1.3">You've been assigned a new edit</h1>
-      <p class="c-m" style="margin:0 0 28px;font-size:15px;color:#9ca3af;line-height:1.6">Hi ${editorName}, a client submitted a request and you've been matched. Review the brief and start working — you have ${dueHours} hours to deliver.</p>
+      <p class="c-m" style="margin:0 0 28px;font-size:15px;color:#9ca3af;line-height:1.6">Hi ${escapeHtml(editorName)}, a client submitted a request and you've been matched. Review the brief and start working — you have ${dueHours} hours to deliver.</p>
     </td>
   </tr>
   <tr>
@@ -96,7 +101,7 @@ export function jobAssignedEmail({
               <tr>
                 <td>
                   <p class="c-s" style="margin:0 0 3px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555555">Client</p>
-                  <p class="c-h" style="margin:0;font-size:15px;font-weight:600;color:#f9fafb">${clientName}</p>
+                  <p class="c-h" style="margin:0;font-size:15px;font-weight:600;color:#f9fafb">${escapeHtml(clientName)}</p>
                 </td>
                 <td align="right" valign="top">
                   <span style="background:rgba(255,95,21,0.12);color:#FF5F15;border:1px solid rgba(255,95,21,0.25);font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px">${editType}</span>

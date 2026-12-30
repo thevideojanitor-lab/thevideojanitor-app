@@ -1,11 +1,14 @@
 import { corsHeaders, corsResponse, corsError } from "../_shared/cors.ts"
-import { getSupabaseAdmin, getUserFromAuth } from "../_shared/supabase-admin.ts"
+import { getAdminRole, getSupabaseAdmin, getUserFromAuth } from "../_shared/supabase-admin.ts"
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
 
   const user = await getUserFromAuth(req)
   if (!user) return corsError("Unauthorized", 401)
+
+  const adminRole = await getAdminRole(user.id)
+  if (adminRole !== "super_admin" && adminRole !== "finance_admin") return corsError("Forbidden", 403)
 
   const { payoutId } = await req.json()
   if (!payoutId) return corsError("payoutId required")
@@ -23,6 +26,7 @@ Deno.serve(async (req) => {
 
   if (!payout) return corsError("Payout not found", 404)
   if (payout.status !== "pending") return corsError("Payout already processed")
+  if (payout.currency !== "USD") return corsError("This payout is not in USD")
 
   const { data: editorProfile } = await supabase
     .from("editor_profiles")
@@ -40,6 +44,7 @@ Deno.serve(async (req) => {
       headers: {
         Authorization: `Bearer ${stripeKey}`,
         "Content-Type": "application/x-www-form-urlencoded",
+        "Idempotency-Key": payoutId, // a double click must not pay twice
       },
       body: new URLSearchParams({
         amount: String(payout.amount),

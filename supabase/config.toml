@@ -421,3 +421,15 @@ s3_secret_key = "env(S3_SECRET_KEY)"
 # check inside the function. verify_jwt must stay off or every delivery 401s.
 [functions.razorpay-webhook]
 verify_jwt = false
+
+# These two are called by a server with their own shared secret, not a login token.
+[functions.send-notification]
+verify_jwt = false
+
+[functions.run-cron-jobs]
+verify_jwt = false
+
+# Checks the signed-in user inside the function. The platform check refused valid
+# logins here, so it stays off on every deploy.
+[functions.match-editor]
+verify_jwt = false

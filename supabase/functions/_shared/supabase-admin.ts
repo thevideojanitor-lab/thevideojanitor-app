@@ -19,3 +19,18 @@ export async function getUserFromAuth(req: Request) {
   const { data: { user } } = await supabase.auth.getUser(authHeader.replace("Bearer ", ""))
   return user
 }
+
+export async function getAdminRole(userId: string): Promise<string | null> {
+  const { data } = await getSupabaseAdmin()
+    .from("users")
+    .select("admin_role")
+    .eq("id", userId)
+    .single()
+  return data?.admin_role ?? null
+}
+
+/** For functions called by another server: "Authorization: Bearer <secret>". No secret set means no access. */
+export function hasServerSecret(req: Request, envName: string): boolean {
+  const secret = Deno.env.get(envName)
+  return !!secret && req.headers.get("Authorization") === `Bearer ${secret}`
+}

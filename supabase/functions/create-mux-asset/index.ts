@@ -1,5 +1,5 @@
 import { corsHeaders, corsResponse, corsError } from "../_shared/cors.ts"
-import { getUserFromAuth } from "../_shared/supabase-admin.ts"
+import { getSupabaseAdmin, getUserFromAuth } from "../_shared/supabase-admin.ts"
 
 const MUX_TOKEN_ID = Deno.env.get("MUX_TOKEN_ID") ?? ""
 const MUX_TOKEN_SECRET = Deno.env.get("MUX_TOKEN_SECRET") ?? ""
@@ -11,6 +11,14 @@ Deno.serve(async (req) => {
 
   const user = await getUserFromAuth(req)
   if (!user) return corsError("Unauthorized", 401)
+
+  // Only an editor with an open job has something to upload.
+  const { count } = await getSupabaseAdmin()
+    .from("requests")
+    .select("id", { count: "exact", head: true })
+    .eq("editor_id", user.id)
+    .in("status", ["matched", "in_progress", "delivered", "in_revision"])
+  if (!count) return corsError("Forbidden", 403)
 
   // GET ?upload_id=xxx → poll asset status
   if (req.method === "GET") {
