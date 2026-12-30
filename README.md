@@ -63,6 +63,7 @@ There are no tests that click through the pages, and none that talk to the real 
 ## Not finished
 
 - The second half of a job (deliver, approve, pay the editor) has screens but does not work from start to finish yet.
+- Payouts have never been tried with a real gateway account. The Razorpay one still needs a contact at Razorpay for each editor.
 - Connecting a Stripe account for payouts has a screen but no server function.
 - When no editor is free, an admin assigns the request by hand.
 - TypeScript runs without strict mode.
