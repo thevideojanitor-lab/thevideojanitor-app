@@ -55,7 +55,7 @@ export const usePricingStore = create<PricingStore>((set) => ({
     // Pricing is read via the public get-pricing Edge Function (service-role),
     // NOT the platform_config table directly: its RLS only allows reads for
     // authenticated users, so a direct query returns nothing on public pages
-    // like the marketing homepage. (CLAUDE.md §6/§11.)
+    // like the marketing homepage.
     const baseUrl = import.meta.env.VITE_SUPABASE_URL as string
     const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string
     if (!baseUrl || !anonKey) {

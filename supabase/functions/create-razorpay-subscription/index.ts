@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
       .single()
     const currency = dbUser?.currency === "USD" ? "USD" : "INR"
 
-    // Amounts come from platform_config, never hardcoded (CLAUDE.md §6/§11).
+    // Amounts come from platform_config, never hardcoded.
     const cfgKey = currency === "USD" ? "pricing_usd" : "pricing_inr"
     const { data: cfgRow } = await supabase
       .from("platform_config")
@@ -139,7 +139,7 @@ Deno.serve(async (req) => {
       currency,
     })
   } catch (e) {
-    // Log the real gateway error for diagnosis; return a clean message to the client (CLAUDE.md §15).
+    // Log the real gateway error for diagnosis; return a clean message to the client.
     console.error("create-razorpay-subscription failed:", e instanceof Error ? e.message : String(e))
     return corsError("We couldn't start checkout right now. Please try again in a moment.", 500)
   }

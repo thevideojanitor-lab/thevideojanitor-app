@@ -405,7 +405,7 @@ export default function AdminMatching() {
       <motion.div variants={fadeUp}>
         <h2 className="font-heading text-xl font-bold text-foreground">Manual Matching</h2>
         <p className="text-xs text-muted-foreground mt-0.5">
-          Assign editors to unmatched requests — scores calculated from CLAUDE.md algorithm
+          Assign editors to unmatched requests — scored by topic, free capacity and rating
         </p>
       </motion.div>
 

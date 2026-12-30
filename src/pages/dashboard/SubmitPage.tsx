@@ -82,7 +82,7 @@ function TypeStep({ onNext, balance, editCosts }: {
                   {isSelected && <Check size={14} className="text-primary" />}
                 </div>
                 <div className="flex items-center gap-2">
-                  {!canAfford && <AlertCircle size={14} className="text-red-400" title={`Need ${cost - balance} more credits`} />}
+                  {!canAfford && <AlertCircle size={14} className="text-red-400" aria-label={`Need ${cost - balance} more credits`} />}
                   <span className={`font-heading text-lg font-bold ${canAfford ? "text-primary" : "text-red-400"}`}>
                     {cost} cr
                   </span>
@@ -689,7 +689,7 @@ export default function SubmitPage() {
     )
   }
 
-  const editCosts = config.editCosts as Record<string, number>
+  const editCosts: Record<string, number> = { ...config.editCosts }
   const extraRatioCost = editCosts.extra_ratio
 
   return (

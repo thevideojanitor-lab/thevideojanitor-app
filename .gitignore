@@ -20,8 +20,9 @@ dist-ssr
 supabase/.env
 supabase/functions/.env
 
-# Claude Code local settings (may contain personal config)
-.claude/settings.local.json
+# Local AI assistant files
+.claude/
+CLAUDE.md
 
 # Editor directories and files
 .vscode/*
@@ -41,5 +42,6 @@ supabase/functions/.env
 *.stackdump
 *.zip
 
-# QA test artifacts (transient Playwright screenshots)
-scripts/qa-artifacts/
+# Local test runs
+scripts/qa-*
+docs/QA-REPORT-*

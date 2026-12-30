@@ -4,8 +4,8 @@ import Reveal from "@/components/marketing/Reveal";
 import EditorialHeading from "@/components/marketing/EditorialHeading";
 import BentoCard from "@/components/marketing/BentoCard";
 
-// Placeholder slots until real client testimonials exist (CLAUDE.md rule 16:
-// placeholder beats fake stat — no invented names, follower counts, or quotes).
+// Placeholder slots until real client testimonials exist:
+// no invented names, follower counts or quotes.
 const PLACEHOLDER_COUNT = 3;
 
 const TestimonialsSection = () => {

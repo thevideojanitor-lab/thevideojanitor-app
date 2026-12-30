@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
     return corsResponse({ matched: false, message: "No editors available" })
   }
 
-  // Weighted scoring (from CLAUDE.md Section 12)
+  // Weighted scoring: topic first, then free capacity, then rating
   const scored = editors.map((e: Record<string, unknown>) => {
     let score = 0
     const specialties = (e.specialties as string[]) ?? []

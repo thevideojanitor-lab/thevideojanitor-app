@@ -30,18 +30,3 @@
   until **International Payments** is activated on the account.
 - After activation, repeat the INR checklist as a US-region user; confirm rows store
   `currency="USD"` and amounts come from `pricing_usd` / `credit_packs_usd`.
-
-## Activation prerequisites (founder action)
-- [ ] International Payments request submitted in Razorpay Dashboard.
-- [ ] Compliance pages live: Terms, Privacy, Refund, **Delivery**, Cookie.
-- [ ] Confirm with Razorpay support whether the account may create **USD recurring
-      plans**, or only one-time USD Orders. If recurring USD is disallowed, switch the
-      USD plan purchase to one-time Orders (functions are already currency-aware) and
-      create an `active` subscription row with a manual `renews_at`.
-
-## Deploy steps (run when ready — these push to live Supabase)
-- `npx supabase functions deploy create-razorpay-subscription`
-- `npx supabase functions deploy create-razorpay-order`
-- `npx supabase functions deploy razorpay-webhook`
-- Ensure the deleted Stripe functions are also removed remotely if previously deployed:
-  `create-stripe-subscription`, `stripe-webhook`, `create-stripe-credit-pack`.
