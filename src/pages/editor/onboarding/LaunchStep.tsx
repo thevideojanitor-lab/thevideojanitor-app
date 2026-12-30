@@ -46,7 +46,6 @@ export default function LaunchStep() {
       skills,
       portfolio_links: portfolioLinks,
       avg_turnaround_hours: avgTurnaround,
-      is_active: true,
     })
 
     if (err) {

@@ -35,14 +35,27 @@ async function verifyWebhookSignature(body: string, signature: string, secret: s
   return sigHex === signature
 }
 
+async function razorpayGet(path: string) {
+  const auth = btoa(`${Deno.env.get("RAZORPAY_KEY_ID")}:${Deno.env.get("RAZORPAY_KEY_SECRET")}`)
+  const res = await fetch(`https://api.razorpay.com/v1${path}`, { headers: { "Authorization": `Basic ${auth}` } })
+  if (!res.ok) throw new Error(`Razorpay GET ${path} → ${res.status}`)
+  return res.json()
+}
+
+// Razorpay delivers a webhook again when it gets an error status.
+function retryLater(step: string, reason: string): Response {
+  console.error(`razorpay-webhook: ${step} failed:`, reason)
+  return new Response("Try again later", { status: 500 })
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
 
   const body = await req.text()
   const signature = req.headers.get("x-razorpay-signature") ?? ""
-  const webhookSecret = Deno.env.get("RAZORPAY_WEBHOOK_SECRET")!
+  const webhookSecret = Deno.env.get("RAZORPAY_WEBHOOK_SECRET")
 
-  const valid = await verifyWebhookSignature(body, signature, webhookSecret)
+  const valid = !!webhookSecret && await verifyWebhookSignature(body, signature, webhookSecret)
   if (!valid) {
     console.error("Razorpay webhook signature invalid")
     return new Response("Invalid signature", { status: 400 })
@@ -58,7 +71,7 @@ Deno.serve(async (req) => {
 
       const { data: dbSub } = await supabase
         .from("subscriptions")
-        .select("plan, client_id, credits_total, currency")
+        .select("plan, client_id, credits_total, amount_paid, currency")
         .eq("gateway_subscription_id", sub.id)
         .single()
 
@@ -102,17 +115,15 @@ Deno.serve(async (req) => {
       const credits = await planCredits(supabase, dbSub.plan, dbSub.currency, dbSub.credits_total)
       const renewsAt = sub.current_end ? new Date(sub.current_end * 1000).toISOString() : null
 
-      await supabase
-        .from("subscriptions")
-        .update({
-          status: "active",
-          credits_remaining: credits,
-          credits_total: credits,
-          amount_paid: payment?.amount ?? dbSub.credits_total,
-          renews_at: renewsAt,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("gateway_subscription_id", sub.id)
+      const { data: isNew, error } = await supabase.rpc("grant_plan_credits", {
+        p_payment_id: payment?.id ?? `${sub.id}:${sub.current_end}`,
+        p_subscription_id: sub.id,
+        p_credits: credits,
+        p_amount: payment?.amount ?? dbSub.amount_paid,
+        p_renews_at: renewsAt,
+      })
+      if (error) return retryLater("grant_plan_credits", error.message)
+      if (!isNew) break // the same payment, delivered twice
 
       // Notify client — in-app
       await supabase.from("notifications").insert({
@@ -212,27 +223,28 @@ Deno.serve(async (req) => {
     case "payment.captured": {
       // Credit pack one-time payment
       const payment = event.payload.payment.entity
-      const notes = payment.notes ?? {}
-      const userId = notes.userId
-      const creditsToAdd = parseInt(notes.credits ?? "0", 10)
+      if (!payment.order_id) break
 
-      if (!userId || !creditsToAdd) break
-
-      const { data: dbSub } = await supabase
-        .from("subscriptions")
-        .select("id, credits_remaining")
-        .eq("client_id", userId)
-        .eq("status", "active")
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .single()
-
-      if (dbSub) {
-        await supabase
-          .from("subscriptions")
-          .update({ credits_remaining: dbSub.credits_remaining + creditsToAdd })
-          .eq("id", dbSub.id)
+      // Read the credits from the order, which create-razorpay-order wrote. The
+      // notes on the payment itself can come from the browser.
+      let order
+      try {
+        order = await razorpayGet(`/orders/${payment.order_id}`)
+      } catch (e) {
+        return retryLater("fetch order", e instanceof Error ? e.message : String(e))
       }
+      const userId = order.notes?.userId
+      const creditsToAdd = parseInt(order.notes?.credits ?? "0", 10)
+
+      if (!userId || !creditsToAdd) break // a subscription payment, handled above
+
+      const { data: isNew, error } = await supabase.rpc("grant_pack_credits", {
+        p_payment_id: payment.id,
+        p_client_id: userId,
+        p_credits: creditsToAdd,
+      })
+      if (error) return retryLater("grant_pack_credits", error.message)
+      if (!isNew) break // the same payment, delivered twice
 
       await supabase.from("notifications").insert({
         user_id: userId,

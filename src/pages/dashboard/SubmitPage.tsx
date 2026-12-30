@@ -578,45 +578,35 @@ export default function SubmitPage() {
       // 1. Deduct credits optimistically
       deduct(totalCost)
 
-      // 2. DB deduction — atomic server-side check-and-deduct (clients have no
-      // write access to subscriptions; raises INSUFFICIENT_CREDITS on shortfall)
-      const { error: deductError } = await supabase.rpc("deduct_credits", { amount: totalCost })
-      if (deductError) throw deductError
-
-      // 3. Insert request
-      const { data: reqData } = await supabase
-        .from("requests")
-        .insert({
-          client_id: user.id,
-          status: "pending_match",
-          edit_type: editType,
-          credits_cost: totalCost,
-          brief: {
-            description: brief.description,
-            vibe: brief.vibe,
-            captions: brief.captions,
-            instructions: brief.instructions,
-            reference_link: brief.referenceLink,
-          },
-          footage_url: footageUrl,
-          footage_type: footageType,
-          aspect_ratios: brief.aspectRatios,
-        })
-        .select("id")
-        .single()
+      // 2. Price, deduct and create the request in one database transaction
+      // (migration 016). Raises INSUFFICIENT_CREDITS on shortfall.
+      const { data: newRequestId, error: submitError } = await supabase.rpc("submit_request", {
+        p_edit_type: editType,
+        p_aspect_ratios: brief.aspectRatios,
+        p_brief: {
+          description: brief.description,
+          vibe: brief.vibe,
+          captions: brief.captions,
+          instructions: brief.instructions,
+          reference_link: brief.referenceLink,
+        },
+        p_footage_url: footageUrl,
+        p_footage_type: footageType,
+      })
+      if (submitError) throw submitError
 
       track("request_submitted", { edit_type: editType, credits_cost: totalCost, region: user.region ?? "US" })
 
       clearInterval(interval)
       setMatchProgress(95)
 
-      // 4. Call match-editor — surface invoke errors instead of silently falling through
+      // 3. Call match-editor — surface invoke errors instead of silently falling through
       const { data: matchData, error: matchError } = await supabase.functions.invoke("match-editor", {
-        body: { requestId: reqData?.id },
+        body: { requestId: newRequestId },
       })
 
       setMatchProgress(100)
-      setRequestId(reqData?.id ?? null)
+      setRequestId(newRequestId)
 
       if (matchError) {
         // Request row exists in pending_match; credits already deducted.

@@ -231,15 +231,14 @@ export default function DashboardHome() {
     loadSubscription(user.id)
   }, [user?.id])
 
-  // Resolve assigned editors' names (clients can read assigned profiles per RLS)
+  // Resolve assigned editors' names (public part of the profile only)
   useEffect(() => {
     const ids = [...new Set(activeRequests.map((r) => r.editor_id).filter(Boolean))] as string[]
     const missing = ids.filter((id) => !(id in editors))
     if (missing.length === 0) return
     void (async () => {
       const { data } = await supabase
-        .from("editor_profiles")
-        .select("user_id, display_name, rating")
+        .rpc("assigned_editors")
         .in("user_id", missing)
       if (data) {
         setEditors((prev) => ({

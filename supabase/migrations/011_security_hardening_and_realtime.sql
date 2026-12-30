@@ -82,8 +82,15 @@ $$;
 revoke execute on function public.decrement_editor_queue(uuid) from public, anon;
 
 -- ── 4. Function hygiene ──────────────────────────────────────────────────────
-alter function public.notify_deliverable_ready() set search_path = public;
-revoke execute on function public.notify_deliverable_ready() from public, anon, authenticated;
+-- notify_deliverable_ready() was made in the dashboard, so a new database does not have it.
+do $$
+begin
+  if to_regprocedure('public.notify_deliverable_ready()') is not null then
+    alter function public.notify_deliverable_ready() set search_path = public;
+    revoke execute on function public.notify_deliverable_ready() from public, anon, authenticated;
+  end if;
+end;
+$$;
 alter function public.set_close_after() set search_path = public;
 alter function public.enforce_revision_limit() set search_path = public;
 

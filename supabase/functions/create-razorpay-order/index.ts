@@ -32,6 +32,14 @@ Deno.serve(async (req) => {
   const packConfig = packs[pack]
   if (!packConfig) return corsError("Invalid pack")
 
+  // A pack tops up an active subscription, so do not take money without one.
+  const { count } = await supabase
+    .from("subscriptions")
+    .select("id", { count: "exact", head: true })
+    .eq("client_id", user.id)
+    .eq("status", "active")
+  if (!count) return corsError("An active subscription is needed to buy credits", 409)
+
   const res = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
     headers: { "Authorization": razorpayBasicAuth(), "Content-Type": "application/json" },
