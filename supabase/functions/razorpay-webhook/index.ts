@@ -77,6 +77,19 @@ Deno.serve(async (req) => {
 
       if (!dbSub) break
 
+      const credits = await planCredits(supabase, dbSub.plan, dbSub.currency, dbSub.credits_total)
+      const renewsAt = sub.current_end ? new Date(sub.current_end * 1000).toISOString() : null
+
+      const { data: isNew, error } = await supabase.rpc("grant_plan_credits", {
+        p_payment_id: payment?.id ?? `${sub.id}:${sub.current_end}`,
+        p_subscription_id: sub.id,
+        p_credits: credits,
+        p_amount: payment?.amount ?? dbSub.amount_paid,
+        p_renews_at: renewsAt,
+      })
+      if (error) return retryLater("grant_plan_credits", error.message)
+      if (!isNew) break // the same payment, delivered twice: nothing below may run again
+
       // Plan switch: the client paid for a new subscription, so cancel any
       // other still-active Razorpay subscription they hold — otherwise both
       // keep charging monthly.
@@ -111,19 +124,6 @@ Deno.serve(async (req) => {
           .update({ status: "cancelled", updated_at: new Date().toISOString() })
           .eq("id", old.id)
       }
-
-      const credits = await planCredits(supabase, dbSub.plan, dbSub.currency, dbSub.credits_total)
-      const renewsAt = sub.current_end ? new Date(sub.current_end * 1000).toISOString() : null
-
-      const { data: isNew, error } = await supabase.rpc("grant_plan_credits", {
-        p_payment_id: payment?.id ?? `${sub.id}:${sub.current_end}`,
-        p_subscription_id: sub.id,
-        p_credits: credits,
-        p_amount: payment?.amount ?? dbSub.amount_paid,
-        p_renews_at: renewsAt,
-      })
-      if (error) return retryLater("grant_plan_credits", error.message)
-      if (!isNew) break // the same payment, delivered twice
 
       // Notify client — in-app
       await supabase.from("notifications").insert({

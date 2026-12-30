@@ -133,6 +133,18 @@ describe("razorpay-webhook", () => {
     })
   })
 
+  it("leaves the client's other subscription alone when a charge arrives a second time", async () => {
+    answers = [
+      ["https://db.test/rest/v1/subscriptions?select=plan", { plan: "quick_sweep", client_id: CLIENT, credits_total: 350, amount_paid: 249900, currency: "INR" }],
+      ["https://db.test/rest/v1/subscriptions?select=id", [{ id: "row-current", gateway_subscription_id: "sub_current" }]],
+      ["https://db.test/rest/v1/rpc/grant_plan_credits", false],
+    ]
+    const res = await (await load("razorpay-webhook"))(signed(charged))
+    expect(res.status).toBe(200)
+    expect(callsTo("https://api.razorpay.com")).toEqual([])
+    expect(calls.filter((c) => c.method === "PATCH")).toEqual([])
+  })
+
   it("takes the credits of a pack from the order, not from the payment", async () => {
     answers = [
       ["https://api.razorpay.com/v1/orders/order_1", { notes: { userId: "c1", credits: "100" } }],
